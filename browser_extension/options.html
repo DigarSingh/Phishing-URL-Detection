@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing URL Guardian - Settings</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      .content {
+        padding: 40px;
+      }
+
+      .section {
+        margin-bottom: 40px;
+      }
+
+      .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #667eea;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .form-help {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 5px;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      button {
+        padding: 14px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        flex: 1;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+      }
+
+      .btn-test {
+        background: #28a745;
+        color: white;
+      }
+
+      .btn-test:hover {
+        background: #218838;
+        transform: translateY(-2px);
+      }
+
+      .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        display: none;
+      }
+
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border-left: 4px solid #28a745;
+      }
+
+      .alert-error {
+        background: #f8d7da;
+        color: #721c24;
+        border-left: 4px solid #dc3545;
+      }
+
+      .alert-info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border-left: 4px solid #17a2b8;
+      }
+
+      .info-box {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+        margin-bottom: 25px;
+      }
+
+      .info-box h3 {
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .info-box p {
+        font-size: 13px;
+        color: #6c757d;
+        line-height: 1.6;
+        margin-bottom: 8px;
+      }
+
+      .info-box code {
+        background: #e9ecef;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+        color: #495057;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+      }
+
+      .checkbox-group input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        cursor: pointer;
+      }
+
+      .checkbox-group label {
+        font-size: 14px;
+        color: #495057;
+        cursor: pointer;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .stat-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: #667eea;
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        font-size: 13px;
+        color: #6c757d;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 20px;
+        background: #f8f9fa;
+        color: #6c757d;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>⚙️ Settings</h1>
+        <p>Configure Phishing URL Guardian</p>
+      </div>
+
+      <div class="content">
+        <div id="alertSuccess" class="alert alert-success">
+          Settings saved successfully!
+        </div>
+        <div id="alertError" class="alert alert-error"></div>
+        <div id="alertInfo" class="alert alert-info"></div>
+
+        <!-- API Configuration -->
+        <div class="section">
+          <h2 class="section-title">API Configuration</h2>
+
+          <div class="info-box">
+            <h3>📡 Backend API Endpoint</h3>
+            <p>
+              Configure the endpoint where your AI phishing detection model is
+              running.
+            </p>
+            <p>Default: <code>http://localhost:5000/predict</code></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="apiEndpoint">API Endpoint URL</label>
+            <input
+              type="text"
+              id="apiEndpoint"
+              class="form-input"
+              placeholder="http://localhost:5000/predict"
+            />
+            <div class="form-help">
+              Enter the full URL of your phishing detection API endpoint
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button class="btn-test" id="testBtn">🧪 Test Connection</button>
+            <button class="btn-secondary" id="resetBtn">
+              ↺ Reset to Default
+            </button>
+          </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="section">
+          <h2 class="section-title">Notification Settings</h2>
+
+          <div class="form-group">
+            <div class="checkbox-group">
+              <input type="checkbox" id="enableNotifications" checked />
+              <label for="enableNotifications">
+                Enable high-risk notifications (>90% probability)
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="notificationThreshold">
+              Notification Threshold (%)
+            </label>
+            <input
+              type="range"
+              id="notificationThreshold"
+              class="form-input"
+              min="50"
+              max="100"
+              step="5"
+              value="90"
+            />
+            <div class="form-help">
+              Current threshold: <strong id="thresholdValue">90%</strong>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="checkbox-group">
+              <input type="checkbox" id="autoCheck" checked />
+              <label for="autoCheck">
+                Automatically check URLs when pages load
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="section">
+          <h2 class="section-title">Statistics</h2>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="totalChecks">0</div>
+              <div class="stat-label">Total Checks</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="phishingDetected">0</div>
+              <div class="stat-label">Phishing Detected</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="legitSites">0</div>
+              <div class="stat-label">Legitimate Sites</div>
+            </div>
+          </div>
+
+          <div class="button-group" style="margin-top: 20px">
+            <button class="btn-secondary" id="clearStatsBtn">
+              🗑️ Clear Statistics
+            </button>
+          </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="button-group">
+          <button class="btn-primary" id="saveBtn">💾 Save Settings</button>
+        </div>
+      </div>
+
+      <div class="footer">Phishing URL Guardian v1.0.0 | © 2025</div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing URL Guardian</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 380px;
+        min-height: 450px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        padding: 0;
+      }
+
+      .container {
+        background: white;
+        margin: 0;
+        padding: 0;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header h1 {
+        font-size: 20px;
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+
+      .header p {
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .status-card {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .risk-indicator {
+        width: 100%;
+        height: 80px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        font-size: 32px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .risk-low {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      }
+
+      .risk-medium {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      .risk-high {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      .result-details {
+        margin-top: 15px;
+      }
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+
+      .detail-label {
+        font-weight: 600;
+        color: #6c757d;
+        font-size: 13px;
+      }
+
+      .detail-value {
+        font-weight: 500;
+        color: #333;
+        font-size: 13px;
+        text-align: right;
+        max-width: 200px;
+        word-break: break-word;
+      }
+
+      .url-display {
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        color: #495057;
+        word-break: break-all;
+        margin-bottom: 15px;
+        border-left: 3px solid #667eea;
+      }
+
+      .explanation {
+        background: #e7f3ff;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        color: #004085;
+        margin-top: 15px;
+        border-left: 3px solid #004085;
+      }
+
+      .reasons-container {
+        background: #fff3cd;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        border-left: 3px solid #856404;
+      }
+
+      .reasons-title {
+        font-weight: 600;
+        color: #856404;
+        font-size: 13px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .reason-item {
+        background: white;
+        padding: 10px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        border-left: 2px solid #ffc107;
+      }
+
+      .reason-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .reason-indicator {
+        font-weight: 600;
+        color: #dc3545;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .reason-description {
+        font-size: 11px;
+        color: #495057;
+        line-height: 1.4;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      button {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+      }
+
+      .loading {
+        text-align: center;
+        padding: 40px;
+      }
+
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border-left: 3px solid #721c24;
+        font-size: 13px;
+      }
+
+      .timestamp {
+        font-size: 11px;
+        color: #6c757d;
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 11px;
+        color: #6c757d;
+        border-top: 1px solid #e9ecef;
+      }
+
+      .footer a {
+        color: #667eea;
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        text-decoration: underline;
+      }
+
+      #noData {
+        text-align: center;
+        padding: 40px 20px;
+        color: #6c757d;
+      }
+
+      #noData p {
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🛡️ Phishing URL Guardian</h1>
+        <p>ML Powered URL Protection</p>
+      </div>
+
+      <div class="content">
+        <div id="loading" class="loading" style="display: none">
+          <div class="spinner"></div>
+          <p>Analyzing URL...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none"></div>
+
+        <div id="results" style="display: none">
+          <div class="url-display" id="urlDisplay"></div>
+
+          <div class="status-card">
+            <div class="risk-indicator" id="riskIndicator">
+              <span id="probabilityDisplay">0%</span>
+            </div>
+
+            <div class="result-details">
+              <div class="detail-row">
+                <span class="detail-label">Risk Level:</span>
+                <span class="detail-value" id="riskLevel">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Classification:</span>
+                <span class="detail-value" id="labelDisplay">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Confidence:</span>
+                <span class="detail-value" id="confidenceDisplay">-</span>
+              </div>
+            </div>
+
+            <div
+              class="explanation"
+              id="explanation"
+              style="display: none"
+            ></div>
+
+            <div
+              class="reasons-container"
+              id="reasonsContainer"
+              style="display: none"
+            >
+              <div class="reasons-title">⚠️ Why this might be phishing:</div>
+              <div id="reasonsList"></div>
+            </div>
+          </div>
+
+          <div class="timestamp" id="timestamp"></div>
+        </div>
+
+        <div id="noData" style="display: none">
+          <p>No URL checked yet. Click below to analyze the current page.</p>
+        </div>
+
+        <div class="button-group">
+          <button class="btn-primary" id="recheckBtn">🔄 Re-check URL</button>
+          <button class="btn-secondary" id="optionsBtn">⚙️ Settings</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        Powered by ML | <a href="#" id="aboutLink">About</a>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

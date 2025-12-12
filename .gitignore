@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.dylib
+*.egg-info/
+.eggs/
+*.egg
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+*.env
+.env
+
+# Byte-compiled / cache
+.pytest_cache/
+.mypy_cache/
+.cache/
+.ipynb_checkpoints/
+
+# Packaging / build
+build/
+dist/
+*.spec
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# Logs
+*.log
+
+# Editors / IDE
+.vscode/
+.idea/
+
+# Node / frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Browser extension bundles
+*.crx
+*.zip
