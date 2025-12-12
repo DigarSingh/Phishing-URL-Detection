@@ -55,3 +55,8 @@ desktop.ini
 # Browser extension bundles
 *.crx
 *.zip
+
+# Large model files (>2GB - too large for GitHub LFS)
+models/best_stacking_ensemble.pkl
+models/stacking_lgb_ensemble.pkl
+models/stacking_lr_ensemble.pkl
